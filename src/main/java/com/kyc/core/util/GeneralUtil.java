@@ -140,5 +140,33 @@ public final class GeneralUtil {
         return "";
     }
 
+    // Generates a single check digit for a numbers-only string, Luhn algorithm (Mod 10)
+    public static char generateCheckDigit(String number) {
+
+        if (number == null || !number.matches("\\d+")) {
+            throw new IllegalArgumentException("Input must contain digits only.");
+        }
+
+        int sum = 0;
+        boolean doubleDigit = true;
+
+        // Traverse right to left
+        for (int i = number.length() - 1; i >= 0; i--) {
+            int digit = number.charAt(i) - '0';
+
+            if (doubleDigit) {
+                digit *= 2;
+                if (digit > 9) {
+                    digit -= 9;
+                }
+            }
+            sum += digit;
+            doubleDigit = !doubleDigit;
+        }
+
+        int checkDigit = (10 - (sum % 10)) % 10;
+        return (char) ('0' + checkDigit);
+    }
+
     private GeneralUtil(){}
 }

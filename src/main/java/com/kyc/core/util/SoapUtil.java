@@ -1,6 +1,9 @@
 package com.kyc.core.util;
 
+import com.kyc.core.enums.MessageType;
+import com.kyc.core.model.MessageData;
 import jakarta.xml.bind.DatatypeConverter;
+import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.ws.FaultAwareWebServiceMessage;
 import org.springframework.ws.WebServiceMessage;
 import org.springframework.ws.soap.SoapBody;
@@ -10,12 +13,21 @@ import org.springframework.ws.soap.SoapFaultDetailElement;
 import org.springframework.ws.soap.SoapHeader;
 import org.springframework.ws.soap.SoapMessage;
 import org.springframework.ws.soap.client.SoapFaultClientException;
+import org.w3c.dom.Document;
+import org.w3c.dom.Node;
 
 import javax.xml.namespace.QName;
+import javax.xml.xpath.XPath;
+import javax.xml.xpath.XPathConstants;
+import javax.xml.xpath.XPathExpressionException;
+import javax.xml.xpath.XPathFactory;
+import java.time.Instant;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Iterator;
+
+import static com.kyc.core.constants.SoapConstants.FAULT_PATH;
 
 public final class SoapUtil {
 
@@ -71,11 +83,9 @@ public final class SoapUtil {
 
             SoapFaultDetailElement element = it.next();
 
-
-
             QName qname = element.getName();
             if(qname.getLocalPart().equals(typeDetail)){
-                result = qname.getLocalPart();;
+                result = qname.getLocalPart();
                 break;
             }
         }

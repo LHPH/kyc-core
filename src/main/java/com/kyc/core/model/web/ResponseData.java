@@ -52,6 +52,11 @@ public class ResponseData<T> {
                 .build();
     }
 
+    public static <T> ResponseData<T> of(MessageData messageData){
+
+        return of(messageData,HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
     public static <T> ResponseData<T> of(MessageData messageData, HttpStatus httpStatus){
 
         return of(null,null,messageData,httpStatus);

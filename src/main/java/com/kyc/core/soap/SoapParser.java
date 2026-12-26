@@ -67,6 +67,12 @@ public class SoapParser {
         return (NodeList) xpath.evaluate(xpathExpression, document, XPathConstants.NODESET);
     }
 
+    public Node getNodeFromDoc(Document document, String xpathExpression) throws XPathExpressionException {
+
+        XPath xpath = XPathFactory.newInstance().newXPath();
+        return (Node) xpath.evaluate(xpathExpression, document, XPathConstants.NODE);
+    }
+
     public MessageData parseFaultDocument(Document document) throws XPathExpressionException {
 
         XPath xpath = XPathFactory.newInstance().newXPath();
